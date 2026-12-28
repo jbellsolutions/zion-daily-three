@@ -1,0 +1,36 @@
+# The Daily Three: Teach Mode
+
+A parent-led teaching app for one homeschool term (Winter 2027, Jan 4 to Mar 26, placement week Dec 29 to Jan 1). The parent teaches, side by side with the child, three blocks a day:
+
+1. **Mental math** (15 min): Arthur Benjamin's methods from *Secrets of Mental Math*, at about a 3rd to 5th grade level, using the printed Spellbook.
+2. **Chess** (25 to 30 min): a mini-lesson on a real board, puzzles, a game with the parent, and a strategy talk.
+3. **Agentic building** (45 min): the child decides and talks, Claude Code or Codex types, the parent guides.
+
+Built for Zion (age 6) and his dad. Names can be changed in Settings, so other families can use it too.
+
+## How it works
+
+- **Today** opens the right day. Each block is a short script of steps: what to say, what's going on (for the parent), what to watch for, and when to step in.
+- **Kid view** (press `K` or the gold button) puts a big, clean screen in front of the child: the problem, the chain step, or the chess position. Answers never show there.
+- **Second screen:** Settings, then "Open second screen". Drag it to a TV or second monitor. It follows along live.
+- **Answers stay private:** press and hold "Hold to peek". Mark each answer with `1` right, `2` right the old way, `3` not yet.
+- **Chains** can be read out loud by the browser voice, at your pace.
+- **Progress** (tests, chain records, chess journal, logbook) saves in this browser only. Use Progress, then "Export backup" to move it to another device.
+
+Keys: `K` kid view, `Esc` close it, `N` next step, `B` back, `1` `2` `3` mark, `Space` next chain step.
+
+## Files
+
+- `files/Zion-Mental-Math-Spellbook-Winter-2027.pdf`: 77 pages (placement, 60 daily pages, answer keys, show program). Every problem was checked by computer.
+- `files/Zion-Daily-Three-Printables.pdf`: daily checklist, chess journal, term scoreboard, Builder's Code poster, bake-off scorecard.
+- `files/zion-builds-starter.zip`: the child's build folder (AGENTS.md coach rules, CLAUDE.md, MISSIONS.md, LOGBOOK.md, DAD-SETUP.md).
+- `files/Co-Teacher-Prompt.md`: paste into a ChatGPT GPT or a Claude Project to get a teaching assistant for the parent.
+- `files/Zion-Daily-Three-Curriculum.md`: the full term plan.
+
+## Run it
+
+It is a static site: plain HTML, CSS and JavaScript, no build step, no tracking, no accounts. Open `index.html`, or serve the folder (`python3 -m http.server`).
+
+Chess positions were checked with a move generator. Math answers and step-by-step explanations come from the same checked source as the Spellbook.
+
+Safety: children under 18 use Claude Code and Codex on a parent's account with the parent present. Never use bypass permission mode with a child.
