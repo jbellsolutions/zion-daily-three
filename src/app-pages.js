@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var esc = Z.esc, e = Z.e;
-  var FILES = { book: 'files/Zion-Mental-Math-Spellbook-Winter-2027.pdf', print: 'files/Zion-Daily-Three-Printables.pdf', kit: 'files/zion-builds-starter.zip', plan: 'files/Zion-Daily-Three-Curriculum.md', tutor: 'files/Co-Teacher-Prompt.md' };
+  var FILES = { book: 'files/Zion-Mental-Math-Spellbook-Winter-2027.pdf', print: 'files/Zion-Daily-Three-Printables.pdf', kit: 'files/zion-builds-starter.zip', plan: 'https://github.com/jbellsolutions/zion-daily-three/blob/main/files/Zion-Daily-Three-Curriculum.md', tutor: 'https://github.com/jbellsolutions/zion-daily-three/blob/main/files/Co-Teacher-Prompt.md' };
   Z.FILES = FILES;
   function firstSentences(t, n) { var m = String(t || '').match(/[^.!?]+[.!?]+/g) || [t]; return m.slice(0, n || 1).map(function (x) { return String(x).trim(); }).join(' '); }
   function stepCount(block, w, d) { try { return Z.blocks[block](w, d).steps.length; } catch (er) { return 0; } }
