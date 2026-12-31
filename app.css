@@ -207,3 +207,4 @@ body.kidwin .kid-overlay { position: fixed; }
 html, body { overflow-x: clip; }
 
 .pill.radio { background: var(--build-soft); color: var(--build); }
+.pill.lab, .pill.radio { background: var(--build-soft); color: var(--build); }

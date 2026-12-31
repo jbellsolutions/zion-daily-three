@@ -1,6 +1,8 @@
 # Zion's Daily Three: Winter Term 2027
 
-**Mental math (Arthur Benjamin) · Chess · Agentic building**
+**Mental math (Arthur Benjamin) · Chess · AI Agent Lab**
+
+Part of the **Zion AI Agent Academy**. Updated Dec 30, 2026: the build block is now the **AI Agent Lab**, one hour every school day. Agent Build days are space and Minecraft missions; Hardware Lab days are real machines (the radio, the two home servers).
 
 - **Term:** Monday, January 4 to Friday, March 26, 2027 (12 weeks). Placement week: Dec 29 to Jan 1.
 - **Student:** Zion (Zy), age 6.
@@ -23,19 +25,26 @@
 
 ---
 
-## 2. The day (about 85 minutes, three blocks)
+## 2. The day (about 100 minutes, three blocks)
 
 | Block | Time | What happens |
 |---|---|---|
 | **Mental Math** | 15 min | That day's Spellbook page: chain, review, spell, Lightning 10, explain-back |
 | **Chess** | 25 to 30 min | 3 puzzles, one game played out loud, then 3 questions and the journal |
-| **Build** | 45 min | One mission step in Claude Code or Codex. It ends with proof, a save, and the logbook. |
+| **AI Agent Lab** | 60 min (Friday 20) | Agent Build day: one space or Minecraft mission step in Claude Code or Codex, ending with proof, a save and the logbook. Hardware Lab day: one real machine in one session, with the AI helper as the guide. |
 
-Order that works best: math first (fresh brain), chess second, building last (most fun, so it's the reward). The blocks can be split across the day.
+Order that works best: math first (fresh brain), chess second, the lab last (most fun, so it's the reward). The blocks can be split across the day.
+
+**Keep it realistic (Dad runs a business):**
+- One hour, hard stop, same slot every school day, outside selling hours. On the calendar like a client call.
+- Prep is 2 minutes (the prep card on the Today page). Hardware labs get one evening prep of 15 to 20 minutes; uploads and downloads run overnight.
+- Busy day: the 20-minute lab (one step, one proof, one save). It still counts.
+- At most one hardware lab a week, best on a weekend or in place of a Thursday polish day.
+- After a hardware lab, the long tail (installs, moving agents) goes to the builder agents through Chief of Staff, not Dad's evenings.
 
 ## 3. The week
 
-| Day | Math | Chess | Build |
+| Day | Math | Chess | AI Agent Lab |
 |---|---|---|---|
 | Mon | New spell (box on the page) | New theme: Dad shows the idea on a board (5 min), then the game | New mission: Zion writes the 3-line spec |
 | Tue | Practice | Game + review | Plan, then build |
@@ -146,7 +155,7 @@ If Zion loses 3 in a row, Dad plays without a piece (knight, then bishop, then r
 
 ---
 
-## 6. Track 3: Agentic Building (Claude Code, Codex)
+## 6. Track 3: AI Agent Lab (Claude Code, Codex, real machines)
 
 ### The goal
 By March 26, Zion sits at his Mac, opens an agent in the right folder, and takes an idea from one sentence to a working, saved, shipped project. He makes the calls himself: what to build, whether the plan is good, whether it really works, and what to save. The agent types. Zion is the architect and the inspector.
@@ -178,23 +187,27 @@ By March 26, Zion sits at his Mac, opens an agent in the right folder, and takes
 - **Permissions:** Weeks 0 to 4, leave the default mode, which asks before edits and commands. Zion reads every approval out loud and decides. From Week 5, accept-edits mode inside his folder is fine. Never use bypass mode.
 - **Voice:** he can talk to the agent with dictation (Wispr Flow works). He reads every reply himself.
 
-### Missions (details and prompts in `MISSIONS.md`)
+### Two kinds of lab days
+- **Agent Build days** (most days): the week's mission below. Every mission is space or Minecraft. Asteroid Math is the term's main game and grows every few weeks.
+- **Hardware Lab days**: a real machine in one session (Mesh Tactic is two). Dad preps the slow parts the evening before. The AI helper explains every step and keeps the logbook. The mission picks up the next day.
+
+### Agent Build missions (details and prompts in `MISSIONS.md`)
 
 | Week | Skill | Build | Proof it's done | Agent feature practiced |
 |---|---|---|---|---|
-| 0 | Terminal + first agent | "All About Zion" web page | It opens in the browser | Starting an agent in a folder; approvals |
-| 1 | Say it clearly | **Lightning Math** game v1 (addition, timer, score) | Dad plays 10 problems, the score is right | The agent reads the project rules |
-| 2 | Plan first | Lightning Math v2: subtraction and complements levels | Each level works when Dad plays it | Plan mode |
-| 3 | Prove it | A test for the answer checker. Break it on purpose. | The test fails, then passes after the fix | Running tests |
-| 4 | Save points | Git history for the game; undo a bad change | `git log` shows his saves; a rewind works | Checkpoints (`/rewind`), git |
-| 5 | A real project | **Chess Board Tool**: set up a position, count the material (no outside code) | Sets up a starting position, counts 39 vs 39 | A multi-file project |
-| 6 | The instruction book | Zion writes his own rules in `AGENTS.md` + his first skill (`/new-level`) | The agent follows his rules; the skill adds a level | Skills, project rules |
-| 7 | Compare agents | Same mission to Claude Code and Codex | A scorecard and a winner, with reasons | Both tools |
+| 0 | Terminal + first agent | "All About Zion" mission page (space or Minecraft style) | It opens in the browser | Starting an agent in a folder; approvals |
+| 1 | Say it clearly | **Asteroid Math** v1 (addition asteroids, timer, score) | Dad plays 10 problems, the score is right | The agent reads the project rules |
+| 2 | Plan first | Asteroid Math v2: planet levels (Moon adding, Mars subtracting, Jupiter 100 minus) | Each planet works when Dad plays it | Plan mode |
+| 3 | Prove it | A test for the ship's answer checker. Break it on purpose. | The test fails, then passes after the fix | Running tests |
+| 4 | Save points | Git history for Asteroid Math; undo a bad change | `git log` shows his saves; a rewind works | Checkpoints (`/rewind`), git |
+| 5 | A real project | **Minecraft Blueprint Planner**: a 16 by 16 grid that counts blocks and stacks of 64 (no outside code) | A 4 by 4 stone floor shows 16; a full grid shows 256 = 4 stacks | A multi-file project |
+| 6 | The instruction book | Zion writes his own rules in `AGENTS.md` + his first skill (`/new-planet`) | The agent follows his rules; the skill adds a planet | Skills, project rules |
+| 7 | Compare agents | **Hidden Planet** (guess 1 to 100, hot and cold) to Claude Code and Codex | A scorecard and a winner, with reasons | Both tools |
 | 8 | A big codebase | Open the Minecraft builder in Claude Code and change one mod | The change works in the game; backup made, server restarts clean | Reading a real repo |
-| 9 | Helpers | Subagents research 3 game ideas at once; he builds the best one | 3 summaries, 1 build | Subagents |
-| 10 | Ship it | Put Lightning Math on the web with you | The link works on Mom's phone | Deploying |
-| 11 | Build an agent | **Chess Coach** or **Math Coach** agent: job, rules, checks | The coach runs a 5-minute session for him | Agent design |
-| 12 | Loops + Demo Day | **Daily Problem Maker**: writes tomorrow's 10 problems + an answer key, and a second script re-checks every answer | It runs 2 days in a row and every answer is verified | A loop: trigger, action, check, stop |
+| 9 | Helpers | Subagents design 3 space or Minecraft mini-games at once; he builds the best one | 3 summaries, 1 build | Subagents |
+| 10 | Ship it | Put Asteroid Math on the web with you (stretch: a copy on Starbase) | The link works on Mom's phone | Deploying |
+| 11 | Build an agent | **Mission Control Coach**: quizzes his spell, 10 right = liftoff (job, rules, checks) | The coach runs a 5-minute session for him | Agent design |
+| 12 | Loops + Demo Day | **Daily Mission Maker**: tomorrow's 10 problems + an answer key, and a second script re-checks every answer (stretch: runs on Starbase every evening) | It runs 2 days in a row and every answer is verified | A loop: trigger, action, check, stop |
 
 The capstone closes the circle: in Week 12 his own agent writes his math practice, and the check step re-verifies every answer the same way this term's Spellbook was checked.
 
@@ -208,6 +221,18 @@ The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build
 ### Build Lab 02: Rabbit-to-Jarvis Walkie-Talkie
 - **When:** Week 2 (Jan 11 to 15), after Mesh Tactic.
 - **Lesson:** [Rabbit-to-Jarvis in Skool](https://www.skool.com/zyaiacademy-6081/classroom/3abc0448?md=7f0f9ce56e7f43b083b29e66f49ab553).
+
+### Build Lab 03: Starbase (the old Mac mini M4 becomes a server)
+- **One session, about 60 minutes. Sun Jan 3** (Dad preps Sat Jan 2 evening: one encrypted backup uploaded to Google Drive overnight). Must be done before the Mac-off test on Tue Jan 5.
+- Back up check, Erase All Content and Settings, Setup Assistant, the server switches (no sleep, restart after power failure, Remote Login, Screen Sharing), Tailscale, then unplug the screen and prove it with a ping and Screen Sharing. Zion reads every warning, flips the switches, finds it on Tailscale and runs the ping through the Server Guide.
+- **After:** Dad tells Chief of Staff "office-mac is on Tailscale"; the builder agent installs the rest.
+- **Files:** `Build-Lab-03-Starbase-Mac-Server.md`, Teach Mode `#/lab/3`.
+
+### Build Lab 04: Cargo Bay (the old Windows PC becomes a Linux storage server)
+- **One session, about 60 minutes. Sat Jan 9** (Dad preps Fri Jan 8 evening: backup to Google Drive, Ubuntu Server 26.04 USB stick, note the drives), or any weekend after Starbase works.
+- Look inside a real computer (power out, name 5 parts, memory math), boot from USB with F12, install Ubuntu Server on the SSD only (the 2 TB drive stays for storage), first login (`hostname`, `lsblk`), Tailscale, then unplug and prove it with a ping. Ends with the **Server Commander** badge.
+- **Why storage, not AI:** no graphics card and a 2015 processor, so it's too slow for agent AI. It holds Time Machine backups, a third brain backup copy and the model and video archive.
+- **Files:** `Build-Lab-04-Cargo-Bay-PC-Server.md`, Teach Mode `#/lab/4`.
 
 ### Dad's role in the room
 - You teach this block side by side. He decides and talks, the agent types, you guide with questions.
@@ -226,12 +251,13 @@ The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build
 - He saves, looks at history, and rolls back.
 - He has written his own agent rules and one skill.
 - He has compared two agents and defended his pick.
-- He has shipped 3 projects (Lightning Math, Chess Board Tool, Daily Problem Maker) plus one Minecraft mod change.
+- He has shipped 3 projects (Asteroid Math, the Minecraft Blueprint Planner, the Daily Mission Maker) plus one Minecraft mod change.
+- He has turned two old computers into servers, can draw the fleet map, and knows what each machine does.
 
 ---
 
 ## 7. How the three tracks feed each other
-- His builds use his math (Weeks 1 to 4 and 12) and his chess (Weeks 5 and 11).
+- His builds use his math (Asteroid Math in Weeks 1 to 4, stacks of 64 in Week 5, his spell in Weeks 11 and 12).
 - The chess think-aloud is the same skill as reviewing an agent's plan: what does this move want, and what could go wrong?
 - Chains (holding numbers in his head) train the same muscle as holding a plan in his head while the agent works.
 
@@ -246,7 +272,7 @@ The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build
 - No downloads, installs, or outside code unless you say yes. It's the same rule your agent fleet runs on.
 - No personal info in prompts (address, school, photos, full name).
 - Zion reads and decides on approvals; you can veto any of them.
-- The build block is the only screen block. Play chess on a real board whenever possible.
+- The AI Agent Lab is the only screen block. Play chess on a real board whenever possible.
 
 ## 10. Files in this kit
 | File | What it is |
@@ -259,6 +285,8 @@ The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build
 | `zion-builds-starter/` | Drop-in folder for his Mac: `AGENTS.md` coach rules, `CLAUDE.md`, `MISSIONS.md`, `LOGBOOK.md`, `DAD-SETUP.md` |
 | `Zion-Daily-Three-Printables.pdf` | Daily checklist, chess game journal, weekly scoreboard, Builder's Code poster |
 | `Build-Lab-01-Off-Grid-Radio.md` + `Build-Lab-01-Printables.pdf` | Build Lab 01: the 2-session mesh radio lab and its printables |
+| `Build-Lab-03-Starbase-Mac-Server.md` | Build Lab 03: the old Mac mini M4 becomes a headless home server (1 session) |
+| `Build-Lab-04-Cargo-Bay-PC-Server.md` | Build Lab 04: the old Windows PC becomes an Ubuntu storage server (1 session) |
 
 ## Sources
 - Arthur Benjamin and Michael Shermer, *Secrets of Mental Math* (2006). The chapter order sets the spell order: https://cdn1.nyt.com/packages/pdf/crossword/SecretsOfMentalMath_CR_TOC_Chapter0.pdf

@@ -1,4 +1,4 @@
-/* Build block: the Builder's Loop as a guided 45-minute session. Zion talks to the agent; the teacher runs the session. */
+/* Build block: the Builder's Loop as a guided 60-minute session (AI Agent Lab, Agent Build days). Zion talks to the agent; the teacher runs the session. */
 (function () {
   'use strict';
   var esc = Z.esc, e = Z.e;
@@ -33,14 +33,14 @@
       '<label class="f" for="sO">Who is it for?</label><input type="text" id="sO" value="' + esc(sp.who) + '" placeholder="' + esc(B.spec[1]) + '">' +
       '<label class="f" for="sD">How will we know it works? (done when)</label><input type="text" id="sD" value="' + esc(sp.done) + '" placeholder="' + esc(B.spec[2]) + '"></div>' +
       Z.det('The starter spec (if he gets stuck)', '<p><b>What:</b> ' + e(B.spec[0]) + '<br><b>Who:</b> ' + e(B.spec[1]) + '<br><b>Done when:</b> ' + e(B.spec[2]) + '</p>') +
-      Z.hood('The "done when" line matters most. It is the test you will both use at the end, so push for something you can see or click ("it shows my score"), not a feeling ("it works good").', 'Why the spec');
+      Z.hood('The "done when" line matters most. It is the test you will both use at the end, so push for something you can see or click ("it shows my score"), not a feeling ("it works good").', 'Why the spec') + Z.det('Busy day? (20-minute version)', Z.list(ZyBuild.busy));
     ['sW', 'sO', 'sD'].forEach(function (id, k) { var el = Z.$('#' + id, stage); el.addEventListener('input', function () { sp[['what', 'who', 'done'][k]] = el.value; Z.save(); kidView(); }); });
     kidView();
   }
   function plan(stage, P) {
     var B = wk(P.w), R = rec(P), ticks = (R.planTicks = R.planTicks || []);
     var items = ['He read the plan (or you read it to him) and can say what step 1 does', 'He changed at least one thing before saying go', 'The plan ends with a way to prove it works'];
-    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Plan it</h2><span class="pill build">5 to 10 min</span></div>' +
+    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Plan it</h2><span class="pill build">5 to 12 min</span></div>' +
       Z.kidsays('He starts the agent in ~/zion-builds (Terminal: cd ~/zion-builds, then claude or codex) and says this, in his own words:', 'Zion says') + copyBox(B.say, 'sayThis') +
       (B.then ? '<p><b>Then:</b> ' + e(B.then) + '</p>' : '') + (B.rule ? '<div class="say"><b class="lbl">Rule this week</b><p>' + e(B.rule) + '</p></div>' : '') +
       '<div class="card flat"><b>Read the plan together</b><div class="checks">' + items.map(function (t, k) { return '<label><input type="checkbox" data-k="' + k + '"' + (ticks[k] ? ' checked' : '') + '> <span>' + e(t) + '</span></label>'; }).join('') + '</div></div>' +
@@ -54,7 +54,7 @@
     var B = wk(P.w), R = rec(P);
     if (!R.steps) R.steps = 0;
     function draw() {
-      stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Build it + Prove it</h2><span class="pill build">10 to 35 min</span></div>' +
+      stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Build it + Prove it</h2><span class="pill build">12 to 47 min</span></div>' +
         '<div class="grid g2"><div>' +
         '<div class="card flat"><div class="row spread"><b>Loops done</b><span class="score" style="font-size:1.8rem">' + R.steps + '</span></div><p class="muted" style="margin:4px 0 8px">' + e('One loop = one small step built, then proof he can see. Tap after each proof.') + '</p><div class="row"><button class="btn good" id="bStep">\u2713 Step built and proven</button><button class="btn small ghost" id="bUndo">Undo</button></div></div>' +
         '<div class="card flat"><b>Proof this week</b><p style="margin:6px 0 0">' + e(B.proof) + '</p>' + (B.stretch ? '<p class="muted" style="margin:6px 0 0"><b>Stretch:</b> ' + e(B.stretch) + '</p>' : '') + '</div>' +
@@ -67,7 +67,7 @@
         Z.det('Watch for', Z.list(B.watch)) +
         Z.det('When to step in', Z.list(ZyBuild.stepIn)) + (B.commands ? Z.det('Commands this week', cmds(B)) : '') +
         (B.examples ? Z.det('Example rules', Z.list(B.examples)) : '') + (B.scorecard ? Z.det('Bake-off scorecard (1 to 5 stars each)', Z.list(B.scorecard)) : '');
-      Z.timerWidget(Z.$('#bTimer', stage), { mins: 25, label: '25-minute build timer' });
+      Z.timerWidget(Z.$('#bTimer', stage), { mins: 35, label: '35-minute build timer' });
       Z.$('#bStep', stage).addEventListener('click', function () { R.steps++; Z.save(); draw(); Z.toast('Nice. Save it if it works.'); });
       Z.$('#bUndo', stage).addEventListener('click', function () { if (R.steps > 0) R.steps--; Z.save(); draw(); });
       Z.kid(loopKid(['Build it', 'Prove it']) + '<div class="k-sm">' + e('Done means something you can see.') + '</div>');
@@ -94,7 +94,7 @@
   }
   function saveStep(stage, P) {
     var R = rec(P);
-    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Save it + Logbook</h2><span class="pill build">35 to 40 min</span></div>' +
+    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Save it + Logbook</h2><span class="pill build">47 to 55 min</span></div>' +
       Z.say(['It works. Let\u2019s make a save point. What should the save message say, so future you knows what changed?'], 'Ask him') +
       '<label class="f" for="cM">Save message (his words)</label><input type="text" id="cM" value="' + esc(R.commit || '') + '" placeholder="Lightning Math shows my score">' +
       Z.kidsays('He tells the agent: "Save it with the message: ..." The agent runs git commit, and he reads the approval out loud first.', 'Zion says') +
@@ -106,7 +106,7 @@
   }
   function teach(stage, P) {
     var B = wk(P.w);
-    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Teach it</h2><span class="pill build">40 to 45 min</span></div>' +
+    stage.innerHTML = '<div class="row spread"><h2 style="margin:0">Teach it</h2><span class="pill build">55 to 60 min</span></div>' +
       Z.say(['Give me a 1-minute demo. What did you build, how do we know it works, and what\u2019s one new word you learned?'], 'Ask him') +
       '<div class="checks">' + ['Showed it working (not just told)', 'Explained one thing in his own words', 'Named a new word and what it means'].map(function (t) { return '<label><input type="checkbox"> <span>' + e(t) + '</span></label>'; }).join('') + '</div>' +
       Z.det('Words for this week', words(B), true) + Z.hood('"If you can\u2019t explain it, you don\u2019t own it yet." The demo is where he finds out what he really understands.', 'Why');
@@ -139,8 +139,8 @@
     var B = wk(w), steps = [];
     if (B.dadDoes && d === 0) steps.push({ id: 'setup', title: 'Before you start', mins: 'you only', render: dadSetup });
     if (isFriday(w, d)) steps = steps.concat([{ id: 'show', title: w === 12 ? 'Demo Day' : 'Show and Tell', mins: '15 min', render: showTell }, { id: 'log', title: 'Logbook', mins: '5 min', render: logStep }, { id: 'next', title: w >= 12 ? 'The term' : 'Next week', mins: '2 min', render: nextWeek }]);
-    else steps = steps.concat([{ id: 'say', title: 'Dream it + Say it', mins: '0 to 5', render: dreamSay }, { id: 'plan', title: 'Plan it', mins: '5 to 10', render: plan }, { id: 'build', title: 'Build it + Prove it', mins: '10 to 35', render: buildProve }, { id: 'save', title: 'Save it + Logbook', mins: '35 to 40', render: saveStep }, { id: 'teach', title: 'Teach it', mins: '40 to 45', render: teach }]);
-    return { blockName: 'Build', mins: '45 min', title: B.title + ': ' + B.project, steps: steps };
+    else steps = steps.concat([{ id: 'say', title: 'Dream it + Say it', mins: '0 to 5', render: dreamSay }, { id: 'plan', title: 'Plan it', mins: '5 to 12', render: plan }, { id: 'build', title: 'Build it + Prove it', mins: '12 to 47', render: buildProve }, { id: 'save', title: 'Save it + Logbook', mins: '47 to 55', render: saveStep }, { id: 'teach', title: 'Teach it', mins: '55 to 60', render: teach }]);
+    return { blockName: 'Agent Lab', mins: isFriday(w, d) ? '20 min' : '60 min', title: B.title + ': ' + B.project, steps: steps };
   };
   Z.buildDayFocus = dayFocus;
 })();

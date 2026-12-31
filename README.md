@@ -4,7 +4,7 @@ A parent-led teaching app for one homeschool term (Winter 2027, Jan 4 to Mar 26,
 
 1. **Mental math** (15 min): Arthur Benjamin's methods from *Secrets of Mental Math*, at about a 3rd to 5th grade level, using the printed Spellbook.
 2. **Chess** (25 to 30 min): a mini-lesson on a real board, puzzles, a game with the parent, and a strategy talk.
-3. **Agentic building** (45 min): the child decides and talks, Claude Code or Codex types, the parent guides.
+3. **AI Agent Lab** (60 min, Friday 20): Agent Build days are space and Minecraft missions where the child decides and talks, Claude Code or Codex types, and the parent guides. Hardware Lab days are real machines (a mesh radio, two home servers), one session each, with the AI helper as the guide.
 
 Built for Zion (age 6) and his dad. Names can be changed in Settings, so other families can use it too.
 
@@ -40,3 +40,9 @@ Two guided build sessions with a Heltec V4 LoRa mesh radio (Meshtastic or MeshCo
 
 ## Build Lab 02: Rabbit-to-Jarvis Walkie-Talkie
 Week 2, after Mesh Tactic. Follow the [lesson in Skool](https://www.skool.com/zyaiacademy-6081/classroom/3abc0448?md=7f0f9ce56e7f43b083b29e66f49ab553).
+
+## AI Agent Lab (Zion AI Agent Academy)
+The **Agent Lab** tab (`#/labs`) explains the two kinds of lab days and the time rules for a working parent (one hour hard stop, 2-minute prep, a 20-minute busy-day version, at most one hardware lab a week). Agent Build missions are in `src/guide-build.js` (Asteroid Math, the Minecraft Blueprint Planner, Hidden Planet, Mission Control Coach, the Daily Mission Maker).
+
+## Build Lab 03: Starbase and Build Lab 04: Cargo Bay
+One-session hardware labs that turn an old Mac mini into a headless home server (`#/lab/3`) and an old Windows PC into an Ubuntu storage server (`#/lab/4`), with a night-before prep list, a Server Guide prompt for the AI helper, checklists, and the Server Commander badge. Data in `src/guide-servers.js`, pages and player in `src/app-servers.js`. Printable versions: `files/Build-Lab-03-Starbase-Mac-Server.md`, `files/Build-Lab-04-Cargo-Bay-PC-Server.md`.

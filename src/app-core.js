@@ -197,7 +197,7 @@ var Z = (function () {
     var h = (location.hash || '#/today').replace(/^#\/?/, ''), parts = h.split('/'), page = parts[0] || 'today';
     Z.cleanup(); Z.keyHandler = null;
     if (page !== 'play') { Z.player = null; Z.stopSpeech(); }
-    Z.$$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === page || (page === 'day' && a.dataset.nav === 'today') || (page === 'play' && parts[1] !== 'radio' && a.dataset.nav === 'today') || (page === 'play' && parts[1] === 'radio' && a.dataset.nav === 'radio')); });
+    Z.$$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === page || (page === 'day' && a.dataset.nav === 'today') || (page === 'play' && parts[1] !== 'radio' && parts[1] !== 'lab' && a.dataset.nav === 'today') || ((page === 'radio' || page === 'lab' || (page === 'play' && (parts[1] === 'radio' || parts[1] === 'lab'))) && a.dataset.nav === 'labs')); });
     if (page === 'kid') { Z.kidWindowMode(); return; }
     if (page === 'play') { var w = +parts[2], d = +parts[3]; if (isNaN(w) || isNaN(d)) return Z.go('#/today'); Z.play(parts[1], w, d, parts[4]); return; }
     var fn = Z.pages[page] || Z.pages.today;
