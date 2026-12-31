@@ -35,5 +35,5 @@ Chess positions were checked with a move generator. Math answers and step-by-ste
 
 Safety: children under 18 use Claude Code and Codex on a parent's account with the parent present. Never use bypass permission mode with a child.
 
-## Bonus Build project: Radio Lab
-A 2-week build project with a Heltec V4 LoRa mesh radio (Meshtastic or MeshCore): 10 guided sessions in the **Radio Lab** tab (`#/radio`). Files: `files/Radio-Lab-Project.md`, `files/Radio-Lab-Printables.pdf`. Data in `src/guide-radio.js`, pages and player steps in `src/app-radio.js`.
+## Build Lab 02: Off-Grid Radio
+Two guided build sessions with a Heltec V4 LoRa mesh radio (Meshtastic or MeshCore) in the **Build Lab** tab (`#/radio`). Files: `files/Build-Lab-02-Off-Grid-Radio.md`, `files/Build-Lab-02-Printables.pdf`. Data in `src/guide-radio.js`, pages and steps in `src/app-radio.js`.
