@@ -35,5 +35,8 @@ Chess positions were checked with a move generator. Math answers and step-by-ste
 
 Safety: children under 18 use Claude Code and Codex on a parent's account with the parent present. Never use bypass permission mode with a child.
 
-## Build Lab 02: Off-Grid Radio
-Two guided build sessions with a Heltec V4 LoRa mesh radio (Meshtastic or MeshCore) in the **Build Lab** tab (`#/radio`). Files: `files/Build-Lab-02-Off-Grid-Radio.md`, `files/Build-Lab-02-Printables.pdf`. Data in `src/guide-radio.js`, pages and steps in `src/app-radio.js`.
+## Build Lab 01: Mesh Tactic (Off-Grid Radio)
+Two guided build sessions with a Heltec V4 LoRa mesh radio (Meshtastic or MeshCore) in the **Build Lab** tab (`#/radio`). Files: `files/Build-Lab-01-Off-Grid-Radio.md`, `files/Build-Lab-01-Printables.pdf`. Data in `src/guide-radio.js`, pages and steps in `src/app-radio.js`.
+
+## Build Lab 02: Rabbit-to-Jarvis Walkie-Talkie
+Week 2, after Mesh Tactic. Follow the [lesson in Skool](https://www.skool.com/zyaiacademy-6081/classroom/3abc0448?md=7f0f9ce56e7f43b083b29e66f49ab553).

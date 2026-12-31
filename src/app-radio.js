@@ -1,4 +1,4 @@
-/* Build Lab 02: Off-Grid Radio. Page #/radio, player #/play/radio/1/D (D = 0 or 1). */
+/* Build Lab 01: Mesh Tactic (Off-Grid Radio). Page #/radio, player #/play/radio/1/D (D = 0 or 1). */
 (function () {
   'use strict';
   var esc = Z.esc, e = Z.e, R = ZyRadio;
@@ -26,7 +26,7 @@
   function wireLog(stage, P) {
     var L = st().log['d' + P.d], D = day(P.d);
     ['built', 'proof', 'reading', 'word', 'commit'].forEach(function (k) { Z.$('#lg_' + k, stage).addEventListener('input', function (ev) { L[k] = ev.target.value; Z.save(); }); });
-    Z.$('#lgCopy', stage).addEventListener('click', function () { Z.copy('## Build Lab 02, Day ' + (P.d + 1) + ': ' + D.title + '\n- **What we built:** ' + (L.built || '') + '\n- **Proof it works:** ' + (L.proof || '') + '\n- **Real reading:** ' + (L.reading || '') + '\n- **New word:** ' + (L.word || '') + (L.commit ? '\n- **Save message:** ' + L.commit : '') + '\n'); });
+    Z.$('#lgCopy', stage).addEventListener('click', function () { Z.copy('## Build Lab 01, Day ' + (P.d + 1) + ': ' + D.title + '\n- **What we built:** ' + (L.built || '') + '\n- **Proof it works:** ' + (L.proof || '') + '\n- **Real reading:** ' + (L.reading || '') + '\n- **New word:** ' + (L.word || '') + (L.commit ? '\n- **Save message:** ' + L.commit : '') + '\n'); });
   }
   function badgeHtml() { var B = st().badge; return '<div class="card flat"><b>Radio Scout badge</b> <small class="muted">(tick what he can show you; all ' + R.badge.length + ' = the badge)</small><div class="checks">' + R.badge.map(function (t, k) { return '<label><input type="checkbox" data-bd="' + k + '"' + (B[k] ? ' checked' : '') + '> <span>' + e(t) + '</span></label>'; }).join('') + '</div><p class="muted" id="bdN"></p></div>'; }
   function wireBadge(stage) { var B = st().badge; function n() { var c = R.badge.filter(function (_, k) { return B[k]; }).length; Z.$('#bdN', stage).textContent = c + ' of ' + R.badge.length + (c === R.badge.length ? ': Radio Scout!' : ''); return c; } Z.$$('input[data-bd]', stage).forEach(function (cb) { cb.addEventListener('change', function () { B[+cb.dataset.bd] = cb.checked; Z.save(); n(); }); }); return n(); }
@@ -56,21 +56,23 @@
   }
   Z.blocks.radio = function (w, d) {
     var D = day(d);
-    return { blockName: 'Build Lab 02', mins: D.mins, title: 'Day ' + (d + 1) + ': ' + D.title, label: R.short + ' \u00b7 Day ' + (d + 1), back: '#/radio', backText: 'Back to the lab',
+    return { blockName: 'Build Lab 01', mins: D.mins, title: 'Day ' + (d + 1) + ': ' + D.title, label: R.short + ' \u00b7 Day ' + (d + 1), back: '#/radio', backText: 'Back to the lab',
       steps: D.steps.map(function (s) { return { id: s.id, title: s.title, mins: s.mins, render: render(s) }; }) };
   };
 
   function status(d) { if (Z.isDone('radio', 1, d)) return '<span class="pill ok">\u2713 Done</span>'; if (Z.started('radio', 1, d)) return '<span class="pill gold">In progress</span>'; return '<span class="pill">Not started</span>'; }
   function btn(d) { var dn = Z.isDone('radio', 1, d); return '<a class="btn ' + (dn ? '' : 'primary') + '" href="#/play/radio/1/' + d + '">' + (dn ? 'Do it again' : Z.started('radio', 1, d) ? 'Resume' : 'Start day ' + (d + 1)) + '</a>'; }
-  Z.radioCard = function () { return '<div class="card block build"><span class="pill build">Build Lab 02 \u00b7 2 sessions</span><h2>' + e(R.short) + '</h2><p class="muted">' + e('Get the family\u2019s mesh radio working, box to go-bag. Each session is that day\u2019s whole build block. Start this week; its home is Week 2.') + '</p><div class="row">' + R.days.map(function (D, k) { return '<a class="btn small' + (k === 0 && !Z.isDone('radio', 1, 0) ? ' primary' : '') + '" href="#/play/radio/1/' + k + '">Day ' + (k + 1) + ': ' + esc(D.title) + '</a> ' + status(k); }).join(' ') + '<a class="btn small ghost" href="#/radio">Open the lab</a></div></div>'; };
+  Z.radioCard = function () { return '<div class="card block build"><span class="pill build">Build Lab 01 \u00b7 2 sessions</span><h2>' + e(R.short) + '</h2><p class="muted">' + e('Get the family\u2019s mesh radio working, box to go-bag. Each session is that day\u2019s whole build block. Start this week; its home is Week 1.') + '</p><div class="row">' + R.days.map(function (D, k) { return '<a class="btn small' + (k === 0 && !Z.isDone('radio', 1, 0) ? ' primary' : '') + '" href="#/play/radio/1/' + k + '">Day ' + (k + 1) + ': ' + esc(D.title) + '</a> ' + status(k); }).join(' ') + '<a class="btn small ghost" href="#/radio">Open the lab</a></div></div>'; };
+  Z.jarvisCard = function () { return '<div class="card block build"><span class="pill build">Build Lab 02 \u00b7 Week 2</span><h2>Rabbit-to-Jarvis Walkie-Talkie</h2><p class="muted">Do this lab after Mesh Tactic.</p><a class="btn small" href="https://www.skool.com/zyaiacademy-6081/classroom/3abc0448?md=7f0f9ce56e7f43b083b29e66f49ab553">Open the Jarvis lesson in Skool</a></div>'; };
   Z.pages.radio = function (app) {
-    app.innerHTML = '<div class="hero"><div><small class="muted">Build Lab \u00b7 2 sessions, about an hour each</small><h1>' + e(R.title) + '</h1></div><div class="row"><a class="btn small ghost" target="_blank" rel="noopener" href="files/Build-Lab-02-Printables.pdf">Printables</a></div></div>' +
+    app.innerHTML = '<div class="hero"><div><small class="muted">Build Lab \u00b7 2 sessions, about an hour each</small><h1>' + e(R.title) + '</h1></div><div class="row"><a class="btn small ghost" target="_blank" rel="noopener" href="files/Build-Lab-01-Printables.pdf">Printables</a></div></div>' +
       '<div class="card"><h2>The challenge</h2><p>' + e(R.challenge) + '</p><p><b>When:</b> ' + e(R.when) + '</p><p><b>What counts as a win:</b></p>' + Z.list(R.win) + Z.hood(R.hood) + '</div>' +
       '<div class="grid g2">' + R.days.map(function (D, k) { return '<div class="card block build"><span class="pill build">Day ' + (k + 1) + ' \u00b7 ' + esc(D.mins) + '</span><h2>' + e(D.title) + '</h2><p class="muted">' + e(D.sub) + '</p><p><b>Done when:</b> ' + e(D.spec[2]) + '</p><ol>' + D.steps.map(function (s) { return '<li>' + e(s.title) + ' <small class="muted">' + esc(s.mins) + '</small></li>'; }).join('') + '</ol><div class="status">' + status(k) + '</div><div class="row">' + btn(k) + '</div></div>'; }).join('') + '</div>' +
+      Z.jarvisCard() +
       '<div class="card"><h2>The Radio Guide prompt</h2><p>' + e('The AI helper is the guide for this lab: it walks you through each tool, explains every step to both of you, and keeps the logbook. Start Claude Code or Codex in ~/zion-builds and paste this:') + '</p>' + copyBox(R.helper, 'helperO') + '</div>' +
       '<div class="grid g2"><div class="card"><h2>The kit</h2>' + Z.list(R.kit) + '</div><div class="card"><h2>Radio safety rules</h2>' + Z.list(R.safety, true) + '</div></div>' +
       '<div class="grid g2"><div class="card"><h2>If you\u2019re blocked</h2>' + Z.list(R.blocked) + '</div><div class="card"><h2>Bonus builds (later, one session each)</h2><ul>' + R.bonus.map(function (b) { return '<li><b>' + esc(b[0]) + ':</b> ' + e(b[1]) + '</li>'; }).join('') + '</ul></div></div>';
     wireCopy(app);
-    kid('Build Lab 02', R.short, 'Antenna first. Always.');
+    kid('Build Lab 01', R.short, 'Antenna first. Always.');
   };
 })();

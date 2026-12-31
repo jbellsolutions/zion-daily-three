@@ -198,12 +198,16 @@ By March 26, Zion sits at his Mac, opens an agent in the right folder, and takes
 
 The capstone closes the circle: in Week 12 his own agent writes his math practice, and the check step re-verifies every answer the same way this term's Spellbook was checked.
 
-### Build Lab 02: Off-Grid Radio (added Dec 30, 2026)
-The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build Labs are the build days where the AI helper is the guide while we use other tools (Build Lab 01 is the Rabbit walkie-talkie). This one is **2 sessions, about an hour each, and each is that day's whole build block**. It's also family preparedness, so it gets the radio fully working in 2 days.
+### Build Lab 01: Mesh Tactic (Off-Grid Radio)
+The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build Labs are the build days where the AI helper is the guide while we use other tools. This one is **2 sessions, about an hour each, and each is that day's whole build block**. It's also family preparedness, so it gets the radio fully working in 2 days.
 - **Day 1, Radio online:** flash Meshtastic, pair phone A, settings, the Family channel, the node list and a height test, logbook.
 - **Day 2, Go-bag ready:** the overnight check, the SD card kit copy, battery math, the comms card (the agent builds it), the Radio Check drill and the Radio Scout badge.
-- **When:** start this week (Day 1 on Thu Dec 31 or Sat Jan 2). Its home in the term is Week 2 (Jan 11 to 15). Weekend build time is optional, so a weekend session doesn't push anything back.
-- **Files:** `Build-Lab-02-Off-Grid-Radio.md`, `Build-Lab-02-Printables.pdf`, the Build Lab tab in Teach Mode (`#/radio`), and the bottom of `MISSIONS.md`. Bonus builds later: MeshCore day, Live wire (Python), a Radio Station page, the base node.
+- **When:** start this week (Day 1 on Thu Dec 31 or Sat Jan 2). Its home in the term is Week 1 (Jan 4 to 8). Weekend build time is optional, so a weekend session doesn't push anything back.
+- **Files:** `Build-Lab-01-Off-Grid-Radio.md`, `Build-Lab-01-Printables.pdf`, the Build Lab tab in Teach Mode (`#/radio`), and the bottom of `MISSIONS.md`. Bonus builds later: MeshCore day, Live wire (Python), a Radio Station page, the base node.
+
+### Build Lab 02: Rabbit-to-Jarvis Walkie-Talkie
+- **When:** Week 2 (Jan 11 to 15), after Mesh Tactic.
+- **Lesson:** [Rabbit-to-Jarvis in Skool](https://www.skool.com/zyaiacademy-6081/classroom/3abc0448?md=7f0f9ce56e7f43b083b29e66f49ab553).
 
 ### Dad's role in the room
 - You teach this block side by side. He decides and talks, the agent types, you guide with questions.
@@ -254,7 +258,7 @@ The family's Heltec V4 mesh radio (Meshtastic or MeshCore) arrived Dec 30. Build
 | Teach Mode app (`teach-app/`) | Runs every day step by step for you, with a Kid view for the big screen |
 | `zion-builds-starter/` | Drop-in folder for his Mac: `AGENTS.md` coach rules, `CLAUDE.md`, `MISSIONS.md`, `LOGBOOK.md`, `DAD-SETUP.md` |
 | `Zion-Daily-Three-Printables.pdf` | Daily checklist, chess game journal, weekly scoreboard, Builder's Code poster |
-| `Build-Lab-02-Off-Grid-Radio.md` + `Build-Lab-02-Printables.pdf` | Build Lab 02: the 2-session mesh radio lab and its printables |
+| `Build-Lab-01-Off-Grid-Radio.md` + `Build-Lab-01-Printables.pdf` | Build Lab 01: the 2-session mesh radio lab and its printables |
 
 ## Sources
 - Arthur Benjamin and Michael Shermer, *Secrets of Mental Math* (2006). The chapter order sets the spell order: https://cdn1.nyt.com/packages/pdf/crossword/SecretsOfMentalMath_CR_TOC_Chapter0.pdf

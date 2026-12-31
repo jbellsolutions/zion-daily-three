@@ -1,18 +1,18 @@
-/* Build Lab 02: Off-Grid Radio. Two full build sessions (about an hour each). The radio IS the build that day.
+/* Build Lab 01: Mesh Tactic (Off-Grid Radio). Two full build sessions (about an hour each). The radio IS the build that day.
    Hardware: Heltec WiFi LoRa 32 V4 (case + 3000 mAh battery), runs Meshtastic or MeshCore; phone A; 64GB SanDisk card.
    The AI helper (Claude Code or Codex in ~/zion-builds/projects/radio-lab) is the guide: it walks them through each tool,
    explains every step and error, and makes the logbook and comms card. "hood" = what's really going on, for Dad. */
 var ZyRadio = {
-  title: "Build Lab 02: Off-Grid Radio",
-  short: "Off-Grid Radio",
+  title: "Build Lab 01: Mesh Tactic (Off-Grid Radio)",
+  short: "Mesh Tactic",
   folder: "projects/radio-lab",
-  when: "Two build sessions, about an hour each. Each one is that day\u2019s whole build block. Start this week: Day 1 on Thu Dec 31 or Sat Jan 2, Day 2 the next day you can. Its home in the term is Week 2 (Jan 11 to 15). Weekend build time is optional in the plan, so a weekend session doesn\u2019t push anything back.",
+  when: "Two build sessions, about an hour each. Each one is that day\u2019s whole build block. Start this week: Day 1 on Thu Dec 31 or Sat Jan 2, Day 2 the next day you can. Its home in the term is Week 1 (Jan 4 to 8). Weekend build time is optional in the plan, so a weekend session doesn\u2019t push anything back.",
   challenge: "Get our family\u2019s off-grid radio working, from the box to the go-bag, in two days. This time the AI helper isn\u2019t the thing we build. It\u2019s our guide while we use real tools: the web flasher, the Meshtastic app, the Terminal and an SD card. It can\u2019t see the radio, so Zion is its eyes.",
   win: [
     "Day 1: the radio runs Meshtastic, phone A shows it with its code name, the Family channel exists, and the logbook says who we heard (even if it\u2019s nobody yet).",
     "Day 2: the SD card says DONE and goes in the go-bag, the comms card is printed, we know how many hours the radio lasts, and Zion runs the Radio Check by himself."
   ],
-  helper: "You are our radio guide for Build Lab 02. Zion (6) and Dad are setting up a Heltec WiFi LoRa 32 V4 radio with Meshtastic for our family\u2019s off-grid kit. Work in projects/radio-lab. Rules: one step at a time, then wait for us to say done. Explain each step in kid words, and add a \u201cFor Dad:\u201d line when something new comes up. You can\u2019t see the radio or the phone, so ask Zion to read the screen to you and never pretend you checked it. Remind us: antenna first, before any power or cable. Never ask for or write down a channel key, QR code, address or password. Don\u2019t install anything unless Dad types \u201cDad says yes.\u201d Start by making projects/radio-lab/LOGBOOK.md with today\u2019s spec, then ask what step we\u2019re on.",
+  helper: "You are our radio guide for Build Lab 01. Zion (6) and Dad are setting up a Heltec WiFi LoRa 32 V4 radio with Meshtastic for our family\u2019s off-grid kit. Work in projects/radio-lab. Rules: one step at a time, then wait for us to say done. Explain each step in kid words, and add a \u201cFor Dad:\u201d line when something new comes up. You can\u2019t see the radio or the phone, so ask Zion to read the screen to you and never pretend you checked it. Remind us: antenna first, before any power or cable. Never ask for or write down a channel key, QR code, address or password. Don\u2019t install anything unless Dad types \u201cDad says yes.\u201d Start by making projects/radio-lab/LOGBOOK.md with today\u2019s spec, then ask what step we\u2019re on.",
   hood: "The Heltec V4 is a tiny computer (an ESP32-S3 chip with Wi-Fi and Bluetooth) joined to a LoRa radio chip (the SX1262). LoRa means Long Range: short text messages over a few kilometres, more with height, using very little power and no cell towers or internet. Meshtastic and MeshCore are two different firmwares (the radio\u2019s operating system) for the same board, like two languages. Radios speaking the same one pass each other\u2019s messages along, and that\u2019s the mesh. The family plan runs on Meshtastic. Your phone talks to the radio over Bluetooth, and the radio does the long-distance part.",
   kit: [
     "The Heltec V4 in its case with the 3000 mAh battery, and its LoRa antenna",
@@ -20,7 +20,7 @@ var ZyRadio = {
     "Phone A (the Pdfbenli) with the Meshtastic app. If phone A isn\u2019t set up yet, use your phone for today and move the radio to phone A later.",
     "His Mac with Chrome (for the web flasher) and Claude Code or Codex open in ~/zion-builds",
     "Day 2: the 64GB SanDisk card in its adapter, and a Miady power bank",
-    "Build Lab 02 printables: safety poster, logbook + signal hunt, decoder wheel, comms cards, Radio Check + badge"
+    "Build Lab 01 printables: safety poster, logbook + signal hunt, decoder wheel, comms cards, Radio Check + badge"
   ],
   safety: [
     "Antenna first. Screw the antenna on before the battery, the USB cable or the power switch. A LoRa radio that transmits with no antenna can damage itself.",
