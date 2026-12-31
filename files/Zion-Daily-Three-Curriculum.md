@@ -198,6 +198,13 @@ By March 26, Zion sits at his Mac, opens an agent in the right folder, and takes
 
 The capstone closes the circle: in Week 12 his own agent writes his math practice, and the check step re-verifies every answer the same way this term's Spellbook was checked.
 
+### Bonus Build project: Radio Lab, Off-Grid Messenger (added Dec 30, 2026)
+The family's Heltec V4 mesh radio (it runs Meshtastic or MeshCore) arrived Dec 30, so it becomes a 2-week build project: 10 build sessions in `projects/radio-station`. Each session starts with 10 to 15 minutes of hands-on radio time, then the Builder's Loop. Zion builds a Radio Station app: a logbook of the radios he hears, a signal ladder (negative numbers), a decoder ring (encryption), a signal chart from his own height experiment, a Meshtastic vs MeshCore scorecard, a battery calculator (division), a live node feed over USB (the term's first install, behind "Dad says yes"), and the family comms card. Week 2 ends with a Radio Check drill he runs himself and the Radio Scout badge.
+
+- **When:** default Weeks 13 and 14 (Mar 29 to Apr 9), right after Demo Day. It can be swapped in for any two build weeks after Week 4; Part 2 fits best after Week 8.
+- **Guide:** `Radio-Lab-Project.md` · **App:** the Radio Lab tab in Teach Mode (`#/radio`) · **Printables:** `Radio-Lab-Printables.pdf` · **Missions:** bottom of `MISSIONS.md`.
+- **Rules added to AGENTS.md:** the agent can't see the radio (Zion reads it), antenna first, code only reads the radio, the `meshtastic` package only after "Dad says yes" in a project `.venv`, and no address, key or QR in any file.
+
 ### Dad's role in the room
 - You teach this block side by side. He decides and talks, the agent types, you guide with questions.
 - Ask, don't type. Your hands stay off his keyboard.
@@ -247,6 +254,7 @@ The capstone closes the circle: in Week 12 his own agent writes his math practic
 | Teach Mode app (`teach-app/`) | Runs every day step by step for you, with a Kid view for the big screen |
 | `zion-builds-starter/` | Drop-in folder for his Mac: `AGENTS.md` coach rules, `CLAUDE.md`, `MISSIONS.md`, `LOGBOOK.md`, `DAD-SETUP.md` |
 | `Zion-Daily-Three-Printables.pdf` | Daily checklist, chess game journal, weekly scoreboard, Builder's Code poster |
+| `Radio-Lab-Project.md` + `Radio-Lab-Printables.pdf` | The 2-week Radio Lab build project (mesh radio) and its 7 printable pages |
 
 ## Sources
 - Arthur Benjamin and Michael Shermer, *Secrets of Mental Math* (2006). The chapter order sets the spell order: https://cdn1.nyt.com/packages/pdf/crossword/SecretsOfMentalMath_CR_TOC_Chapter0.pdf

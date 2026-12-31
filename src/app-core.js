@@ -166,14 +166,14 @@ var Z = (function () {
     P.next = function () { if (P.i < P.spec.steps.length - 1) { P.i++; P.render(); } else P.finish(); };
     P.back = function () { if (P.i > 0) { P.i--; P.render(); } };
     P.goStep = function (j) { P.i = j; P.render(); };
-    P.finish = function () { Z.S.done[key] = Date.now(); Z.S.pos[key] = 0; Z.save(); Z.stopSpeech(); Z.kid('<div class="k-lab">' + Z.e(spec.blockName) + '</div><div class="k-big k-ok">Done!</div><div class="k-sm">Great work today.</div>'); Z.toast(spec.blockName + ' finished'); Z.player = null; location.hash = '#/day/' + w + '/' + d; };
+    P.finish = function () { Z.S.done[key] = Date.now(); Z.S.pos[key] = 0; Z.save(); Z.stopSpeech(); Z.kid('<div class="k-lab">' + Z.e(spec.blockName) + '</div><div class="k-big k-ok">Done!</div><div class="k-sm">Great work today.</div>'); Z.toast(spec.blockName + ' finished'); Z.player = null; location.hash = spec.back || ('#/day/' + w + '/' + d); };
     P.render = function () {
       Z.cleanup(); Z.keyHandler = null; Z.stopSpeech();
       Z.S.pos[key] = P.i; Z.save(); P.seen[P.i] = true;
-      var info = Z.dayInfo(w, d), st = P.spec.steps[P.i], app = Z.$('#app');
+      var info = P.spec.label ? { label: P.spec.label } : Z.dayInfo(w, d), st = P.spec.steps[P.i], app = Z.$('#app');
       var list = P.spec.steps.map(function (s, j) { return '<a data-step="' + j + '" class="' + (j === P.i ? 'on' : (P.seen[j] || j < P.i ? 'done' : '')) + '"><span class="n">' + (j + 1) + '</span><span>' + Z.e(s.title) + (s.mins ? '<small>' + Z.esc(s.mins) + '</small>' : '') + '</span></a>'; }).join('');
       var nextLbl = P.i < P.spec.steps.length - 1 ? 'Next: ' + Z.nm(P.spec.steps[P.i + 1].title) : 'Finish ' + P.spec.blockName.toLowerCase();
-      app.innerHTML = '<div class="phead"><div><span class="pill ' + block + '">' + Z.esc(P.spec.blockName) + ' \u00b7 ' + Z.esc(P.spec.mins) + '</span> <small>Week ' + w + ' \u00b7 ' + Z.esc(info.label) + '</small><h1>' + Z.e(P.spec.title) + '</h1></div><div class="row"><a class="btn small ghost" href="#/day/' + w + '/' + d + '">Back to the day</a></div></div>' +
+      app.innerHTML = '<div class="phead"><div><span class="pill ' + block + '">' + Z.esc(P.spec.blockName) + ' \u00b7 ' + Z.esc(P.spec.mins) + '</span> <small>' + (P.spec.label ? '' : 'Week ' + w + ' \u00b7 ') + Z.esc(info.label) + '</small><h1>' + Z.e(P.spec.title) + '</h1></div><div class="row"><a class="btn small ghost" href="' + (P.spec.back || ('#/day/' + w + '/' + d)) + '">' + Z.esc(P.spec.backText || 'Back to the day') + '</a></div></div>' +
         '<div class="player"><nav class="steps">' + list + '</nav><section><div class="stage" id="stage"></div><div class="pfoot"><button class="btn" id="pBack"' + (P.i === 0 ? ' disabled' : '') + '>Back</button><button class="btn primary" id="pNext">' + Z.esc(nextLbl) + '</button></div></section></div>';
       Z.$$('.steps a', app).forEach(function (a) { a.addEventListener('click', function () { P.goStep(+a.dataset.step); }); });
       Z.$('#pBack').addEventListener('click', P.back); Z.$('#pNext').addEventListener('click', P.next);
@@ -197,7 +197,7 @@ var Z = (function () {
     var h = (location.hash || '#/today').replace(/^#\/?/, ''), parts = h.split('/'), page = parts[0] || 'today';
     Z.cleanup(); Z.keyHandler = null;
     if (page !== 'play') { Z.player = null; Z.stopSpeech(); }
-    Z.$$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === page || (page === 'day' && a.dataset.nav === 'today') || (page === 'play' && a.dataset.nav === 'today')); });
+    Z.$$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === page || (page === 'day' && a.dataset.nav === 'today') || (page === 'play' && parts[1] !== 'radio' && a.dataset.nav === 'today') || (page === 'play' && parts[1] === 'radio' && a.dataset.nav === 'radio')); });
     if (page === 'kid') { Z.kidWindowMode(); return; }
     if (page === 'play') { var w = +parts[2], d = +parts[3]; if (isNaN(w) || isNaN(d)) return Z.go('#/today'); Z.play(parts[1], w, d, parts[4]); return; }
     var fn = Z.pages[page] || Z.pages.today;

@@ -205,3 +205,5 @@ body.kidwin .kid-overlay { position: fixed; }
 #wkSel { max-width: 340px; }
 .card.block > .pill { align-self: flex-start; }
 html, body { overflow-x: clip; }
+
+.pill.radio { background: var(--build-soft); color: var(--build); }
